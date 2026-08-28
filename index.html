@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金陵两日 · 南京周末漫游指南</title>
+<style>
+  /* 系统字体栈，国内访问无需外部依赖 */
+</style>
+<style>
+  :root {
+    --wutong: #2C4A3E;
+    --wutong-light: #3D6354;
+    --wutong-dark: #1E3329;
+    --chengqiang: #EDE6D8;
+    --chengqiang-dark: #DDD3BE;
+    --qinhuai: #B8442E;
+    --qinhuai-light: #D4634A;
+    --guihua: #C9A24B;
+    --guihua-light: #E0BE6E;
+    --ink: #1A1A1A;
+    --ink-soft: #3A3A3A;
+    --paper: #F7F4ED;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--qinhuai);
+    color: var(--white);
+  }
+
+  /* ===== 导航 ===== */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(247, 244, 237, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(44, 74, 62, 0.1);
+  }
+
+  .nav-brand {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--wutong);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-brand svg { width: 24px; height: 24px; }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--qinhuai);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--qinhuai); }
+  .nav-links a:hover::after { width: 100%; }
+
+  @media (max-width: 768px) {
+    .nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 120px 20px 80px;
+    background: var(--chengqiang);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 80%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(44, 74, 62, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-leaf {
+    position: absolute;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  .hero-leaf-1 { top: 10%; left: 5%; width: 200px; transform: rotate(-30deg); }
+  .hero-leaf-2 { bottom: 15%; right: 8%; width: 260px; transform: rotate(45deg); }
+  .hero-leaf-3 { top: 25%; right: 15%; width: 140px; transform: rotate(15deg); }
+
+  .hero-eyebrow {
+    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--qinhuai);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--qinhuai);
+  }
+
+  .hero-title {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: clamp(56px, 10vw, 120px);
+    font-weight: 900;
+    color: var(--wutong-dark);
+    letter-spacing: 12px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .hero-title .accent {
+    color: var(--qinhuai);
+    position: relative;
+  }
+
+  .hero-subtitle {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 400;
+    color: var(--ink-soft);
+    letter-spacing: 6px;
+    margin-bottom: 48px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 56px;
+  }
+
+  .hero-meta-item {
+    text-align: center;
+  }
+
+  .hero-meta-label {
+    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--wutong);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .hero-meta-value {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .hero-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    border: 2px solid var(--qinhuai);
+    border-radius: 4px;
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--qinhuai);
+    letter-spacing: 3px;
+    transform: rotate(-2deg);
+    position: relative;
+  }
+
+  .hero-stamp::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--qinhuai);
+    border-radius: 2px;
+    opacity: 0.5;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--wutong);
+    font-size: 12px;
+    letter-spacing: 2px;
+    animation: float 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .hero-scroll svg { width: 20px; height: 20px; }
+
+  /* ===== 通用 Section ===== */
+  .section {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 64px;
+    position: relative;
+  }
+
+  .section-number {
+    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    color: var(--qinhuai);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    color: var(--wutong-dark);
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 600px;
+    line-height: 1.8;
+  }
+
+  .leaf-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 0 auto;
+    padding: 40px 0;
+  }
+
+  .leaf-divider::before,
+  .leaf-divider::after {
+    content: '';
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--chengqiang-dark), transparent);
+  }
+
+  .leaf-divider svg {
+    width: 28px;
+    height: 28px;
+    fill: var(--wutong);
+    opacity: 0.4;
+  }
+
+  /* ===== 行程总览 ===== */
+  .overview {
+    background: var(--wutong-dark);
+    color: var(--chengqiang);
+    padding: 100px 40px;
+  }
+
+  .overview-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .overview .section-title { color: var(--chengqiang); }
+  .overview .section-number { color: var(--guihua-light); }
+  .overview .section-desc { color: rgba(237, 230, 216, 0.7); }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 56px;
+  }
+
+  @media (max-width: 768px) {
+    .overview-grid { grid-template-columns: 1fr; }
+  }
+
+  .day-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(237, 230, 216, 0.15);
+    border-radius: 8px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .day-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--guihua);
+  }
+
+  .day-card-tag {
+    position: absolute;
+    top: 24px;
+    right: -32px;
+    background: var(--qinhuai);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 40px;
+    transform: rotate(45deg);
+  }
+
+  .day-card-day {
+    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--guihua-light);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .day-card-title {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--chengqiang);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .day-card-subtitle {
+    font-size: 14px;
+    color: rgba(237, 230, 216, 0.5);
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+
+  .day-card-spots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .day-card-spot {
+    font-size: 13px;
+    padding: 5px 14px;
+    background: rgba(237, 230, 216, 0.08);
+    border: 1px solid rgba(237, 230, 216, 0.15);
+    border-radius: 20px;
+    color: rgba(237, 230, 216, 0.85);
+  }
+
+  .day-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(237, 230, 216, 0.1);
+    font-size: 13px;
+    color: rgba(237, 230, 216, 0.5);
+  }
+
+  /* ===== 行程详情 - 门票存根风格 ===== */
+  .itinerary-day {
+    margin-bottom: 80px;
+  }
+
+  .itinerary-day-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--wutong);
+  }
+
+  .itinerary-day-num {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--qinhuai);
+    line-height: 1;
+  }
+
+  .itinerary-day-info h3 {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--wutong-dark);
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+  }
+
+  .itinerary-day-info p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 48px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--chengqiang-dark) 0px,
+      var(--chengqiang-dark) 8px,
+      transparent 8px,
+      transparent 12px
+    );
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+  }
+
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -40px;
+    top: 24px;
+    width: 14px;
+    height: 14px;
+    background: var(--paper);
+    border: 3px solid var(--wutong);
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .timeline-item:hover .timeline-dot {
+    background: var(--qinhuai);
+    border-color: var(--qinhuai);
+  }
+
+  /* 门票存根卡片 */
+  .ticket {
+    background: var(--white);
+    border-radius: 6px;
+    box-shadow: 0 2px 16px rgba(44, 74, 62, 0.08);
+    overflow: hidden;
+    display: flex;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+
+  .ticket:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 32px rgba(44, 74, 62, 0.15);
+  }
+
+  .ticket::before,
+  .ticket::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--paper);
+    border-radius: 50%;
+    left: 110px;
+    z-index: 2;
+  }
+
+  .ticket::before { top: -10px; }
+  .ticket::after { bottom: -10px; }
+
+  .ticket-time {
+    width: 110px;
+    flex-shrink: 0;
+    background: var(--wutong);
+    color: var(--chengqiang);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 12px;
+    position: relative;
+  }
+
+  .ticket-time-hour {
+    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  .ticket-time-period {
+    font-size: 11px;
+    color: var(--guihua-light);
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .ticket-body {
+    flex: 1;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .ticket-name {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--wutong-dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ticket-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-free { background: rgba(44, 74, 62, 0.1); color: var(--wutong); }
+  .badge-paid { background: rgba(184, 68, 46, 0.1); color: var(--qinhuai); }
+  .badge-book { background: rgba(201, 162, 75, 0.15); color: #8B6914; }
+  .badge-food { background: rgba(184, 68, 46, 0.08); color: var(--qinhuai); }
+  .badge-must { background: var(--qinhuai); color: white; }
+
+  .ticket-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .ticket-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #888;
+  }
+
+  .ticket-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ticket-meta svg { width: 14px; height: 14px; }
+
+  @media (max-width: 640px) {
+    .ticket { flex-direction: column; }
+    .ticket-time {
+      width: 100%;
+      flex-direction: row;
+      padding: 12px 20px;
+      gap: 12px;
+    }
+    .ticket::before, .ticket::after { display: none; }
+    .timeline { padding-left: 32px; }
+    .timeline-dot { left: -28px; }
+  }
+
+  /* ===== 美食区 ===== */
+  .food-section {
+    background: var(--chengqiang);
+    padding: 100px 40px;
+  }
+
+  .food-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .food-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 28px;
+    position: relative;
+    transition: transform 0.3s;
+    border-top: 4px solid var(--qinhuai);
+  }
+
+  .food-card:nth-child(2n) { border-top-color: var(--wutong); }
+  .food-card:nth-child(3n) { border-top-color: var(--guihua); }
+
+  .food-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .food-rank {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--chengqiang-dark);
+    line-height: 1;
+  }
+
+  .food-name {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--wutong-dark);
+    margin-bottom: 4px;
+  }
+
+  .food-name-en {
+    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+    font-size: 11px;
+    color: #999;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .food-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .food-where {
+    font-size: 13px;
+    color: var(--qinhuai);
+    font-weight: 500;
+    padding-top: 12px;
+    border-top: 1px dashed var(--chengqiang-dark);
+  }
+
+  .food-where::before {
+    content: '推荐去处 · ';
+    color: #999;
+    font-weight: 400;
+  }
+
+  /* ===== 实用贴士 ===== */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .tip-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 32px 28px;
+    box-shadow: 0 2px 12px rgba(44, 74, 62, 0.06);
+    transition: transform 0.3s;
+  }
+
+  .tip-card:hover { transform: translateY(-4px); }
+
+  .tip-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--chengqiang);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .tip-icon svg { width: 24px; height: 24px; fill: var(--wutong); }
+
+  .tip-title {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--wutong-dark);
+    margin-bottom: 12px;
+  }
+
+  .tip-content {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  .tip-content ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .tip-content li {
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .tip-content li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--qinhuai);
+    font-weight: 700;
+  }
+
+  /* 预约提醒高亮 */
+  .booking-alert {
+    background: linear-gradient(135deg, var(--qinhuai), #963522);
+    color: white;
+    border-radius: 8px;
+    padding: 24px 32px;
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .booking-alert-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .booking-alert-icon svg { width: 24px; height: 24px; fill: white; }
+
+  .booking-alert-text h4 {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .booking-alert-text p {
+    font-size: 14px;
+    opacity: 0.9;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    background: var(--wutong-dark);
+    color: rgba(237, 230, 216, 0.6);
+    padding: 60px 40px 40px;
+    text-align: center;
+  }
+
+  .footer-quote {
+    font-family: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+    font-size: 20px;
+    color: var(--chengqiang);
+    margin-bottom: 16px;
+    letter-spacing: 4px;
+  }
+
+  .footer-quote-en {
+    font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+    font-size: 12px;
+    color: rgba(237, 230, 216, 0.4);
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+
+  .footer-leaf {
+    margin-bottom: 24px;
+  }
+
+  .footer-leaf svg { width: 32px; height: 32px; fill: var(--guihua); opacity: 0.6; }
+
+  .footer-info {
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .footer-info span {
+    margin: 0 8px;
+  }
+
+  /* ===== 动画 ===== */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    .section { padding: 60px 20px; }
+    .overview { padding: 60px 20px; }
+    .food-section { padding: 60px 20px; }
+    .hero-meta { gap: 24px; }
+    .itinerary-day-num { font-size: 48px; }
+    .itinerary-day-header { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-brand">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+    金陵两日
+  </div>
+  <ul class="nav-links">
+    <li><a href="#overview">行程总览</a></li>
+    <li><a href="#day1">第一天</a></li>
+    <li><a href="#day2">第二天</a></li>
+    <li><a href="#food">美食地图</a></li>
+    <li><a href="#tips">实用贴士</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <!-- 梧桐叶装饰 -->
+  <svg class="hero-leaf hero-leaf-1" viewBox="0 0 24 24" fill="#2C4A3E"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+  <svg class="hero-leaf hero-leaf-2" viewBox="0 0 24 24" fill="#2C4A3E"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+  <svg class="hero-leaf hero-leaf-3" viewBox="0 0 24 24" fill="#B8442E"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+
+  <div class="hero-eyebrow">NANJING WEEKEND GUIDE</div>
+  <h1 class="hero-title">金陵<span class="accent">两日</span></h1>
+  <p class="hero-subtitle">梧桐深处 · 秦淮灯火</p>
+
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">DATE</div>
+      <div class="hero-meta-value">8.29 — 8.30</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">DAYS</div>
+      <div class="hero-meta-value">2 天 1 晚</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">GROUP</div>
+      <div class="hero-meta-value">4 人同行</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="hero-meta-label">FROM</div>
+      <div class="hero-meta-value">北京 → 南京</div>
+    </div>
+  </div>
+
+  <div class="hero-stamp">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+    周末漫游计划
+  </div>
+
+  <div class="hero-scroll">
+    <span>向下滚动</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- 行程总览 -->
+<section class="overview" id="overview">
+  <div class="overview-inner">
+    <div class="section-header fade-in">
+      <div class="section-number">01 / OVERVIEW</div>
+      <h2 class="section-title">行程总览</h2>
+      <p class="section-desc">两天时间，从钟山的梧桐树荫到秦淮河的灯火阑珊，从民国洋房到老城南的烟火气，把南京最精华的部分走一遍。</p>
+    </div>
+
+    <div class="overview-grid">
+      <div class="day-card fade-in">
+        <div class="day-card-tag">DAY 1</div>
+        <div class="day-card-day">SAT · 8月29日</div>
+        <h3 class="day-card-title">钟山文脉 · 夜泊秦淮</h3>
+        <p class="day-card-subtitle">历史主线 + 夜景氛围</p>
+        <div class="day-card-spots">
+          <span class="day-card-spot">梧桐大道</span>
+          <span class="day-card-spot">美龄宫</span>
+          <span class="day-card-spot">音乐台</span>
+          <span class="day-card-spot">中山陵</span>
+          <span class="day-card-spot">南京博物院</span>
+          <span class="day-card-spot">总统府</span>
+          <span class="day-card-spot">秦淮河夜游</span>
+        </div>
+        <div class="day-card-footer">
+          <span>步行量：约 18000 步</span>
+          <span>门票预算：约 75 元/人</span>
+        </div>
+      </div>
+
+      <div class="day-card fade-in">
+        <div class="day-card-tag" style="background: var(--guihua); color: var(--wutong-dark);">DAY 2</div>
+        <div class="day-card-day">SUN · 8月30日</div>
+        <h3 class="day-card-title">古寺湖景 · 文艺街巷</h3>
+        <p class="day-card-subtitle">松弛休闲 + 市井烟火</p>
+        <div class="day-card-spots">
+          <span class="day-card-spot">古鸡鸣寺</span>
+          <span class="day-card-spot">玄武湖</span>
+          <span class="day-card-spot">明城墙</span>
+          <span class="day-card-spot">颐和路</span>
+          <span class="day-card-spot">先锋书店</span>
+          <span class="day-card-spot">老门东</span>
+        </div>
+        <div class="day-card-footer">
+          <span>步行量：约 15000 步</span>
+          <span>门票预算：约 40 元/人</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="leaf-divider">
+  <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+</div>
+
+<!-- Day 1 详情 -->
+<section class="section" id="day1">
+  <div class="itinerary-day fade-in">
+    <div class="itinerary-day-header">
+      <div class="itinerary-day-num">01</div>
+      <div class="itinerary-day-info">
+        <h3>钟山文脉 · 夜泊秦淮</h3>
+        <p>8月29日 周六 · 从梧桐大道走到秦淮灯火</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <!-- 梧桐大道 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">08:30</div>
+            <div class="ticket-time-period">清晨</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              梧桐大道
+              <div class="ticket-badges">
+                <span class="badge badge-free">免费</span>
+                <span class="badge badge-must">必打卡</span>
+              </div>
+            </div>
+            <p class="ticket-desc">南京的灵魂永远是梧桐。清晨人少，阳光透过层层枝叶洒下来，整条路裹着温柔的光影，不用刻意找角度，随手拍都是氛围感大片。推荐美龄宫附近的陵园路路段。</p>
+            <div class="ticket-meta">
+              <span>📍 地铁2号线苜蓿园站</span>
+              <span>⏱ 建议停留 30 分钟</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 美龄宫 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">09:00</div>
+            <div class="ticket-time-period">上午</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              美龄宫
+              <div class="ticket-badges">
+                <span class="badge badge-paid">30元</span>
+              </div>
+            </div>
+            <p class="ticket-desc">被誉为"远东第一别墅"，民国风格的小洋楼，内部陈设保留了当年的模样。最出名的是航拍视角下，环绕的梧桐大道像一条项链，美龄宫就是项链上的蓝宝石。</p>
+            <div class="ticket-meta">
+              <span>📍 玄武区中山陵9号</span>
+              <span>⏱ 建议停留 1 小时</span>
+              <span>🚶 距梧桐大道步行 5 分钟</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 音乐台 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">10:10</div>
+            <div class="ticket-time-period">上午</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              音乐台
+              <div class="ticket-badges">
+                <span class="badge badge-paid">10元</span>
+                <span class="badge badge-must">出片</span>
+              </div>
+            </div>
+            <p class="ticket-desc">成群的白鸽在草坪上盘旋飞舞，可以买鸽食喂食。扇形的建筑结构本身就很有设计感，白鸽起飞的瞬间非常出片，是南京最治愈的打卡点之一。</p>
+            <div class="ticket-meta">
+              <span>📍 中山陵景区内</span>
+              <span>⏱ 建议停留 40 分钟</span>
+              <span>🚶 距美龄宫步行 15 分钟</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中山陵 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">11:00</div>
+            <div class="ticket-time-period">上午</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              中山陵
+              <div class="ticket-badges">
+                <span class="badge badge-free">免费</span>
+                <span class="badge badge-book">需预约</span>
+                <span class="badge badge-must">地标</span>
+              </div>
+            </div>
+            <p class="ticket-desc">南京的城市地标，392级台阶象征"三民主义"。登顶后可以俯瞰整个南京城，视野非常开阔。博爱坊、祭堂都是必看的点。注意保持安静，景区实行全面"禁噪"管理。</p>
+            <div class="ticket-meta">
+              <span>📍 玄武区石象路7号</span>
+              <span>⏰ 8:30-17:00（周一闭馆）</span>
+              <span>⏱ 建议停留 1.5 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 午餐 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">12:30</div>
+            <div class="ticket-time-period">午餐</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              午餐 · 新街口
+              <div class="ticket-badges">
+                <span class="badge badge-food">美食</span>
+              </div>
+            </div>
+            <p class="ticket-desc">从钟山出来坐地铁到新街口，南京最繁华的商圈，美食选择极多。推荐尝试南京大牌档（环境有特色，菜品齐全），或者附近的小潘记鸭血粉丝汤（上过米其林必比登）。</p>
+            <div class="ticket-meta">
+              <span>📍 地铁2号线 → 新街口站</span>
+              <span>⏱ 用餐 1.5 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 南京博物院 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">14:00</div>
+            <div class="ticket-time-period">下午</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              南京博物院
+              <div class="ticket-badges">
+                <span class="badge badge-free">免费</span>
+                <span class="badge badge-book">需预约</span>
+                <span class="badge badge-must">强烈推荐</span>
+              </div>
+            </div>
+            <p class="ticket-desc">中国三大博物馆之一，馆藏文物43万件。必看民国馆——整条街还原了民国时期的南京街景，有邮局、戏院、药店，非常适合拍照。历史馆的金缕玉衣、银缕玉衣也是镇馆之宝。</p>
+            <div class="ticket-meta">
+              <span>📍 玄武区中山东路321号</span>
+              <span>⏰ 9:00-17:00（周一闭馆）</span>
+              <span>⏱ 建议停留 2.5 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 总统府 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">16:45</div>
+            <div class="ticket-time-period">傍晚</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              总统府
+              <div class="ticket-badges">
+                <span class="badge badge-paid">35元</span>
+                <span class="badge badge-book">需预约</span>
+              </div>
+            </div>
+            <p class="ticket-desc">一座总统府，半部民国史。这里曾是太平天国天王府、清两江总督署、民国总统府，600多年的历史浓缩在一个园子里。中西合璧的建筑群、办公室、花园都值得细看，傍晚人少光线也好。</p>
+            <div class="ticket-meta">
+              <span>📍 玄武区长江路292号</span>
+              <span>⏰ 8:30-18:00（周一闭馆）</span>
+              <span>⏱ 建议停留 1.5 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 晚餐 + 秦淮河 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">18:30</div>
+            <div class="ticket-time-period">夜晚</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              夫子庙 · 秦淮河夜游
+              <div class="ticket-badges">
+                <span class="badge badge-free">街区免费</span>
+                <span class="badge badge-must">夜景</span>
+              </div>
+            </div>
+            <p class="ticket-desc">傍晚亮灯后氛围感拉满，河面灯笼倒影很美。先在夫子庙附近吃晚餐（推荐莲湖糕团店、蒋有记锅贴），然后沿着秦淮河散步。想体验画舫可以坐船夜游（约80元/人），不想坐船在岸边走走也足够美。</p>
+            <div class="ticket-meta">
+              <span>📍 秦淮区贡院街</span>
+              <span>⏰ 街区全天开放（灯亮至22:00）</span>
+              <span>⏱ 建议停留 2.5 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="leaf-divider">
+  <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+</div>
+
+<!-- Day 2 详情 -->
+<section class="section" id="day2">
+  <div class="itinerary-day fade-in">
+    <div class="itinerary-day-header">
+      <div class="itinerary-day-num">02</div>
+      <div class="itinerary-day-info">
+        <h3>古寺湖景 · 文艺街巷</h3>
+        <p>8月30日 周日 · 从千年古寺走到老城南烟火</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <!-- 鸡鸣寺 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">08:30</div>
+            <div class="ticket-time-period">清晨</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              古鸡鸣寺
+              <div class="ticket-badges">
+                <span class="badge badge-paid">10元</span>
+                <span class="badge badge-must">千年古寺</span>
+              </div>
+            </div>
+            <p class="ticket-desc">南朝第一寺，距今已有1700多年历史，是南京最古老的梵刹之一。寺庙依山而建，黄色的墙壁在晨光中特别好看。门票含三炷香，可以祈福。寺内的素斋也很有名，胭脂井、药师佛塔都是看点。</p>
+            <div class="ticket-meta">
+              <span>📍 玄武区鸡鸣寺路1号</span>
+              <span>⏰ 7:30-17:00</span>
+              <span>⏱ 建议停留 1 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 玄武湖 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">09:40</div>
+            <div class="ticket-time-period">上午</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              玄武湖
+              <div class="ticket-badges">
+                <span class="badge badge-free">免费</span>
+              </div>
+            </div>
+            <p class="ticket-desc">从鸡鸣寺出来步行几分钟就到解放门，进入玄武湖。比秦淮河安静很多，湖水澄澈，适合清晨散步。可以环湖走一段，也可以坐游船。远处的紫金山和明城墙同框，是南京最经典的城市景观之一。</p>
+            <div class="ticket-meta">
+              <span>📍 玄武区玄武巷1号</span>
+              <span>⏰ 全天开放</span>
+              <span>⏱ 建议停留 1.5 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 明城墙 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">11:10</div>
+            <div class="ticket-time-period">上午</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              明城墙（解放门段）
+              <div class="ticket-badges">
+                <span class="badge badge-paid">30元</span>
+                <span class="badge badge-must">古今同框</span>
+              </div>
+            </div>
+            <p class="ticket-desc">从解放门登上明城墙，一边是玄武湖的湖光山色，一边是南京城的现代天际线，古今同框的绝佳机位。城墙上可以走一段，砖块上还能看到明代的铭文。这段也是《人民的名义》等影视剧的取景地。</p>
+            <div class="ticket-meta">
+              <span>📍 玄武区解放门</span>
+              <span>⏰ 8:30-17:00</span>
+              <span>⏱ 建议停留 1 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 午餐 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">12:30</div>
+            <div class="ticket-time-period">午餐</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              午餐 · 科巷/新街口
+              <div class="ticket-badges">
+                <span class="badge badge-food">美食</span>
+              </div>
+            </div>
+            <p class="ticket-desc">推荐去科巷——南京本地人最爱的菜市场美食街，小潘记鸭血粉丝汤、金陵鸡蛋汉堡、草鸡蛋现做蛋糕、许阿姨糕团店都在这一片。或者去新街口吃正餐，选择更多。</p>
+            <div class="ticket-meta">
+              <span>📍 地铁3号线 → 常府街站（科巷）</span>
+              <span>⏱ 用餐 1.5 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 颐和路 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">14:15</div>
+            <div class="ticket-time-period">下午</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              颐和路民国公馆区
+              <div class="ticket-badges">
+                <span class="badge badge-free">免费</span>
+                <span class="badge badge-must">拍照</span>
+              </div>
+            </div>
+            <p class="ticket-desc">南京最有民国气质的街区，200多栋民国公馆洋房藏在梧桐树后。淡黄色的围墙、铁艺大门、斑驳的光影，走在这里仿佛穿越回民国。颐和路第十二片区可以进入参观，有咖啡馆和展览馆，适合慢慢逛、慢慢拍。</p>
+            <div class="ticket-meta">
+              <span>📍 鼓楼区颐和路</span>
+              <span>⏰ 全天开放（片区展馆9:00-17:00）</span>
+              <span>⏱ 建议停留 1.5 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 先锋书店 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">15:50</div>
+            <div class="ticket-time-period">下午</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              先锋书店（五台山总店）
+              <div class="ticket-badges">
+                <span class="badge badge-free">免费</span>
+                <span class="badge badge-must">中国最美书店</span>
+              </div>
+            </div>
+            <p class="ticket-desc">由地下车库改造而成的书店，被BBC、CNN评为"中国最美书店"。长长的坡道两侧是书架，尽头是一个巨大的十字架，文艺气息拉满。可以在这里挑几张明信片，盖纪念章，坐下来喝杯咖啡休息一下。</p>
+            <div class="ticket-meta">
+              <span>📍 鼓楼区广州路173号</span>
+              <span>⏰ 10:00-21:00</span>
+              <span>⏱ 建议停留 1 小时</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 老门东 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">17:10</div>
+            <div class="ticket-time-period">傍晚</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              老门东
+              <div class="ticket-badges">
+                <span class="badge badge-free">免费</span>
+                <span class="badge badge-food">美食集中</span>
+                <span class="badge badge-must">烟火气</span>
+              </div>
+            </div>
+            <p class="ticket-desc">老城南的核心区域，比夫子庙更地道、更有烟火气。青石板路、老宅子、爬满藤蔓的围墙，傍晚亮灯后特别有味道。这里集中了南京最地道的小吃：梅花糕、牛肉锅贴、鸭血粉丝汤、糖芋苗、鸭油烧饼……边逛边吃，作为南京之行的收尾再合适不过。</p>
+            <div class="ticket-meta">
+              <span>📍 秦淮区剪子巷54号</span>
+              <span>⏰ 全天开放</span>
+              <span>⏱ 建议停留 2.5 小时（含晚餐）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 返程 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="ticket">
+          <div class="ticket-time">
+            <div class="ticket-time-hour">20:00</div>
+            <div class="ticket-time-period">返程</div>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-name">
+              送站 · 南京南站
+              <div class="ticket-badges">
+                <span class="badge badge-free">行程结束</span>
+              </div>
+            </div>
+            <p class="ticket-desc">从老门东打车到南京南站约20分钟，地铁3号线武定门站直达南京南站（约25分钟）。建议提前1小时到站。如果买的是较晚的车票，还可以在老门东多坐一会儿，吹吹晚风。</p>
+            <div class="ticket-meta">
+              <span>🚇 地铁3号线武定门站 → 南京南站</span>
+              <span>🚕 打车约 20 分钟 / 25 元</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="leaf-divider">
+  <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+</div>
+
+<!-- 美食地图 -->
+<section class="food-section" id="food">
+  <div class="food-inner">
+    <div class="section-header fade-in">
+      <div class="section-number">03 / FOOD</div>
+      <h2 class="section-title">金陵味觉地图</h2>
+      <p class="section-desc">没有一只鸭子能活着离开南京。从盐水鸭到鸭血粉丝汤，从梅花糕到糖芋苗，这座城市的味道藏在每一条老巷子里。</p>
+    </div>
+
+    <div class="food-grid">
+      <div class="food-card fade-in">
+        <div class="food-rank">01</div>
+        <h3 class="food-name">盐水鸭</h3>
+        <div class="food-name-en">SALTED DUCK</div>
+        <p class="food-desc">南京的城市名片，皮白肉嫩，咸香不腻，带着淡淡的桂花香气。别买真空包装的，一定要去鸭子店现切现吃，前脯部位最嫩，浇上卤汁。</p>
+        <div class="food-where">韩复兴 · 章云板鸭（评事街店）</div>
+      </div>
+
+      <div class="food-card fade-in">
+        <div class="food-rank">02</div>
+        <h3 class="food-name">鸭血粉丝汤</h3>
+        <div class="food-name-en">DUCK BLOOD VERMICELLI SOUP</div>
+        <p class="food-desc">来南京必喝的一碗汤。老鸭慢熬的汤底，配上嫩滑的鸭血、爽脆的鸭肠、绵软的鸭肝，吸满汤汁的粉丝，一碗下去浑身舒坦。</p>
+        <div class="food-where">小潘记（科巷店）· 叶新小吃</div>
+      </div>
+
+      <div class="food-card fade-in">
+        <div class="food-rank">03</div>
+        <h3 class="food-name">牛肉锅贴</h3>
+        <div class="food-name-en">BEEF POT STICKERS</div>
+        <p class="food-desc">南京的锅贴是细长的月牙形，底部煎得金黄酥脆，咬开是滚烫的牛肉汤汁，外皮韧劲十足。一定要趁热吃，先咬个小口吹一吹再喝汤。</p>
+        <div class="food-where">李记清真馆（老门东）· 蒋有记</div>
+      </div>
+
+      <div class="food-card fade-in">
+        <div class="food-rank">04</div>
+        <h3 class="food-name">梅花糕</h3>
+        <div class="food-name-en">PLUM BLOSSOM CAKE</div>
+        <p class="food-desc">老式模具烤制，出炉时香气扑鼻，外形像一朵梅花。外皮焦香软糯，内馅饱满实在，豆沙绵密清甜，紫薯自带自然香甜，趁热吃口感最佳。</p>
+        <div class="food-where">老门东陆氏梅花糕 · 左师傅梅花糕</div>
+      </div>
+
+      <div class="food-card fade-in">
+        <div class="food-rank">05</div>
+        <h3 class="food-name">桂花糖芋苗</h3>
+        <div class="food-name-en">SWEET TARO WITH OSMANTHUS</div>
+        <p class="food-desc">南京最经典的甜品之一。芋艿熬得绵密起沙，藕粉勾芡让汤汁浓稠顺滑，桂花的香气融入每一口，甜而不齁，暖到心里。一定要趁热吃。</p>
+        <div class="food-where">南京大牌档 · 芳婆糕团店</div>
+      </div>
+
+      <div class="food-card fade-in">
+        <div class="food-rank">06</div>
+        <h3 class="food-name">鸭油烧饼</h3>
+        <div class="food-name-en">DUCK FAT SESAME CAKE</div>
+        <p class="food-desc">用鸭油和的面，烤出来层层酥脆，表面撒满芝麻，咬一口掉渣。咸甜两种口味，咸的是葱香，甜的是糖心，配一碗鸭血粉丝汤是南京人的标准早餐。</p>
+        <div class="food-where">朱记小郑酥烧饼（老门东）</div>
+      </div>
+
+      <div class="food-card fade-in">
+        <div class="food-rank">07</div>
+        <h3 class="food-name">皮肚面</h3>
+        <div class="food-name-en">PORK SKIN NOODLES</div>
+        <p class="food-desc">南京人的"续命"早餐。炸过的猪皮（皮肚）吸满了鲜美的汤汁，配小宽面、猪肝、香肠、鸡蛋，配料丰富，汤头浓郁，是只有在南京才能吃到的特色。</p>
+        <div class="food-where">项记面馆 · 祁家面馆</div>
+      </div>
+
+      <div class="food-card fade-in">
+        <div class="food-rank">08</div>
+        <h3 class="food-name">活珠子 / 旺鸡蛋</h3>
+        <div class="food-name-en">FERTILIZED DUCK EGG</div>
+        <p class="food-desc">南京最具争议的美食，也是本地人最爱。孵化中的鸡蛋，蘸着椒盐吃，鲜美无比。活珠子是孵化12天左右的，比较嫩；旺鸡蛋是全孵化的，有毛有骨。勇敢者可以挑战。</p>
+        <div class="food-where">路边摊 · 老门东附近</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="leaf-divider">
+  <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+</div>
+
+<!-- 实用贴士 -->
+<section class="section" id="tips">
+  <div class="section-header fade-in">
+    <div class="section-number">04 / TIPS</div>
+    <h2 class="section-title">实用贴士</h2>
+    <p class="section-desc">出发前看一眼，少走弯路，少踩坑。</p>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card fade-in">
+      <div class="tip-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <h3 class="tip-title">交通出行</h3>
+      <div class="tip-content">
+        <ul>
+          <li>地铁是首选，支付宝/微信搜索"南京地铁电子卡"领取乘车码</li>
+          <li>南京南站是高铁主站，地铁1号线、3号线、S1号线、S3号线交汇</li>
+          <li>市区打车方便，起步价11元/3公里</li>
+          <li>共享单车覆盖广，短距离骑行很方便</li>
+          <li>钟山风景区内有观光车，10元/次，各景点间可乘坐</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-card fade-in">
+      <div class="tip-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <h3 class="tip-title">住宿推荐</h3>
+      <div class="tip-content">
+        <ul>
+          <li><strong>新街口/大行宫</strong>：最推荐，地铁1、2、3号线交汇，步行可达总统府、南博，商场美食密集，去各景点都方便</li>
+          <li><strong>夫子庙/老门东</strong>：夜景好，美食多，适合喜欢热闹的，但晚上可能较吵</li>
+          <li><strong>玄武湖/南京站</strong>：环境安静，紧邻鸡鸣寺、玄武湖，适合赶早班高铁</li>
+          <li>建议提前预订，周末房源紧张</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-card fade-in">
+      <div class="tip-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+      </div>
+      <h3 class="tip-title">天气与穿搭</h3>
+      <div class="tip-content">
+        <ul>
+          <li>8月底南京仍较热，白天最高温约30-33°C，早晚稍凉</li>
+          <li>务必带防晒霜、遮阳帽、遮阳伞</li>
+          <li>穿舒适的运动鞋，两天步行量较大（约3万步）</li>
+          <li>带一件薄外套，地铁和商场空调较足</li>
+          <li>夏天蚊虫多，建议带驱蚊水</li>
+          <li>随身携带水杯，及时补水防暑</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip-card fade-in">
+      <div class="tip-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      </div>
+      <h3 class="tip-title">避坑指南</h3>
+      <div class="tip-content">
+        <ul>
+          <li>夫子庙主街的小吃性价比不高，建议往侧边小巷走，或直接去老门东</li>
+          <li>盐水鸭别买真空包装的，一定要现斩的，风味差很多</li>
+          <li>中山陵、南京博物院、总统府周一闭馆（法定节假日除外），注意安排</li>
+          <li>景区内的"导游"和"快速通道"不要信，官方渠道购票最靠谱</li>
+          <li>秦淮河画舫可以坐，但不必强求，岸边散步看夜景也很美</li>
+          <li>南京博物院的民国馆人多，建议一开门就去或下午晚点去</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 预约提醒 -->
+  <div class="booking-alert fade-in">
+    <div class="booking-alert-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    </div>
+    <div class="booking-alert-text">
+      <h4>重要提醒 · 这些景点需要提前预约</h4>
+      <p>中山陵（免费，提前7天，每日16:00放票）· 南京博物院（免费，提前预约）· 总统府（35元，提前预约）· 建议出发前3天全部约好，周末票源紧张</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-leaf">
+    <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+  </div>
+  <div class="footer-quote">梧桐叶上三更雨，叶叶声声是别离</div>
+  <div class="footer-quote-en">— 周紫芝《鹧鸪天》· 金陵 —</div>
+  <div class="footer-info">
+    <span>金陵两日 · 南京周末漫游指南</span>
+    <br>
+    <span>2026.08.29 — 08.30</span>
+    <span>·</span>
+    <span>四人同行</span>
+    <span>·</span>
+    <span>北京 → 南京</span>
+  </div>
+</footer>
+
+<script>
+  // 滚动渐入动画
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.fade-in').forEach(el => {
+    observer.observe(el);
+  });
+
+  // 导航栏滚动效果
+  let lastScroll = 0;
+  const nav = document.querySelector('.nav');
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    if (currentScroll > 100) {
+      nav.style.boxShadow = '0 2px 20px rgba(44, 74, 62, 0.1)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+    lastScroll = currentScroll;
+  });
+
+  // 平滑滚动到锚点（考虑导航栏高度）
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        const offsetTop = target.offsetTop - 70;
+        window.scrollTo({
+          top: offsetTop,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
